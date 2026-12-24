@@ -130,58 +130,46 @@ html
 
 
 
-  /* 双独立视口交互层 */
+  /* 二合一全屏交错空间交互层 */
   #split-workspace {
     position: fixed;
-    top: calc(var(--topbar-h) + 18px);
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
+    inset: 0;
     z-index: 8;
-    display: flex;
-    flex-direction: row;
-    gap: 0;
     pointer-events: none;
   }
 
   .viewport-pane {
-    position: relative;
-    height: 100%;
+    position: fixed;
     pointer-events: auto;
     touch-action: none;
-    overflow: hidden;
+    background: transparent;
   }
 
   #pane-tree {
-    width: var(--split-ratio);
-    flex-shrink: 0;
-    background: transparent;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 8;
   }
   #pane-grid {
-    flex: 1;
-    min-width: 0;
-    background: transparent;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    z-index: 10;
+    border-radius: 22px;
   }
 
-  /* 布局模式 */
-  body.layout-tree #pane-tree { width: 100% !important; height: 100% !important; display: block; }
-  body.layout-tree #pane-grid, body.layout-tree #split-divider { display: none !important; }
-
-  body.layout-grid #pane-grid { width: 100% !important; height: 100% !important; flex: 1; display: block; }
-  body.layout-grid #pane-tree, body.layout-grid #split-divider { display: none !important; }
-
-
-
-  /* 每个视口底部的极简触控工具栏 */
+  /* 底部极简悬浮触控工具栏 */
   .pane-toolbar {
-    position: absolute;
+    position: fixed;
     bottom: 12px;
     left: 12px;
     right: 12px;
     z-index: 22;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 8px;
     pointer-events: none;
     flex-wrap: wrap;
@@ -418,22 +406,12 @@ html
     letter-spacing: 3px;
   }
 
-  /* 竖屏平板/手机自动切换上下双独立分屏 */
+  /* 竖屏平板/手机自适应布局 */
   @media (orientation: portrait), (max-width: 740px) {
     :root { --topbar-h: 54px; }
     .brand span { display: none; }
-
-    #split-workspace {
-      flex-direction: column;
-    }
-    #pane-tree {
-      width: 100% !important;
-      height: var(--split-ratio-v, 44%);
-    }
-    #pane-grid {
-      width: 100% !important;
-      flex: 1;
-      height: auto;
+    .pane-toolbar {
+      justify-content: space-between;
     }
     .inline-slider input[type="range"] { width: 58px; }
   }
@@ -472,36 +450,35 @@ html
 
 <div id="toast"></div>
 
-<!-- 双独立视口交互区 -->
+<!-- 二合一无边界立体空间交互区 -->
 <main id="split-workspace">
-  <!-- 左侧：圣诞树独立视口 -->
+  <!-- 全屏圣诞树与粒子星空交互区 -->
   <section class="viewport-pane" id="pane-tree"></section>
 
-  <!-- 右侧：礼物消消乐独立视口 -->
-  <section class="viewport-pane" id="pane-grid">
+  <!-- 紧贴礼物阵自身的最小化独立旋转/点选热区 -->
+  <section class="viewport-pane" id="pane-grid"></section>
 
-    <div class="pane-toolbar">
-      <div class="tb-cluster">
-        <div class="inline-slider">
-          <span>透视间距</span>
-          <input type="range" id="gap-slider" min="1.08" max="2.15" step="0.04" value="1.32">
-          <b id="gap-val">1.32</b>
-        </div>
-        <div class="size-chips" id="size-chips">
-          <button class="chip" data-n="3">3³</button>
-          <button class="chip" data-n="4">4³</button>
-          <button class="chip active" data-n="5">5³</button>
-          <button class="chip" data-n="6">6³</button>
-        </div>
+  <div class="pane-toolbar">
+    <div class="tb-cluster">
+      <div class="inline-slider">
+        <span>透视间距</span>
+        <input type="range" id="gap-slider" min="1.08" max="2.15" step="0.04" value="1.32">
+        <b id="gap-val">1.32</b>
       </div>
-
-      <div class="tb-cluster">
-        <button class="pill-btn cyan" id="btn-hint">💡 提示</button>
-        <button class="pill-btn" id="btn-shuffle">🔀 洗牌</button>
-        <button class="pill-btn" id="btn-reset-grid-cam">⌖ 复位</button>
+      <div class="size-chips" id="size-chips">
+        <button class="chip" data-n="3">3³</button>
+        <button class="chip" data-n="4">4³</button>
+        <button class="chip active" data-n="5">5³</button>
+        <button class="chip" data-n="6">6³</button>
       </div>
     </div>
-  </section>
+
+    <div class="tb-cluster">
+      <button class="pill-btn cyan" id="btn-hint">💡 提示</button>
+      <button class="pill-btn" id="btn-shuffle">🔀 洗牌</button>
+      <button class="pill-btn" id="btn-reset-grid-cam">⌖ 复位</button>
+    </div>
+  </div>
 </main>
 
 <!-- 终局庆典弹窗 -->
@@ -1081,14 +1058,17 @@ class ChristmasTreeWorld {
     this.controls.target.copy(this.defaultTarget);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.06;
-    this.controls.enablePan = false;
-    this.controls.minDistance = 7.5;
-    this.controls.maxDistance = 36;
-    this.controls.maxPolarAngle = Math.PI * 0.53;
+    this.controls.enablePan = true;
+    this.controls.screenSpacePanning = true;
+    this.controls.panSpeed = 0.85;
+    this.controls.minDistance = 6.5;
+    this.controls.maxDistance = 40;
+    this.controls.maxPolarAngle = Math.PI * 0.58;
     this.controls.autoRotate = true;
     this.controls.autoRotateSpeed = 0.7;
     this.controls.update();
 
+    this.fgScene = new THREE.Scene();
     this.treeRoot = new THREE.Group();
     this.mountedGiftsGroup = new THREE.Group();
     this.treeRoot.add(this.mountedGiftsGroup);
@@ -1803,6 +1783,53 @@ class ChristmasTreeWorld {
     this.bokehPts = new THREE.Points(bGeo, this.bokehMat);
     this.bokehPts.renderOrder = 2;
     this.scene.add(this.bokehPts);
+
+    // 前景交错飘雪与暖金微尘（渲染在礼物阵前方，营造无中边界空间穿插感）
+    const fgCount = 150;
+    const fp = new Float32Array(fgCount * 3);
+    this.fgSnowVel = new Float32Array(fgCount);
+    this.fgSnowPhase = new Float32Array(fgCount);
+    for (let i = 0; i < fgCount; i++) {
+      fp[i * 3] = (Math.random() - 0.5) * 34;
+      fp[i * 3 + 1] = Math.random() * 22 - 1;
+      fp[i * 3 + 2] = (Math.random() - 0.5) * 26;
+      this.fgSnowVel[i] = 0.85 + Math.random() * 1.15;
+      this.fgSnowPhase[i] = Math.random() * Math.PI * 2;
+    }
+    const fgGeo = new THREE.BufferGeometry();
+    fgGeo.setAttribute('position', new THREE.BufferAttribute(fp, 3));
+    this.fgSnowPoints = new THREE.Points(fgGeo, new THREE.PointsMaterial({
+      map: Textures.snow,
+      size: 0.48,
+      color: 0xf4faff,
+      transparent: true,
+      opacity: 0.56,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    }));
+    this.fgScene.add(this.fgSnowPoints);
+
+    const fgBokehCount = 34;
+    const fbp = new Float32Array(fgBokehCount * 3);
+    const fbc = new Float32Array(fgBokehCount * 3);
+    const fbs = new Float32Array(fgBokehCount);
+    const fbph = new Float32Array(fgBokehCount);
+    for (let i = 0; i < fgBokehCount; i++) {
+      fbp[i * 3] = (Math.random() - 0.5) * 30;
+      fbp[i * 3 + 1] = Math.random() * 16;
+      fbp[i * 3 + 2] = (Math.random() - 0.5) * 22;
+      const c = new THREE.Color().setHSL(0.08 + Math.random() * 0.42, 0.85, 0.74);
+      fbc[i * 3] = c.r; fbc[i * 3 + 1] = c.g; fbc[i * 3 + 2] = c.b;
+      fbs[i] = 0.48 + Math.random() * 0.72;
+      fbph[i] = Math.random();
+    }
+    const fbGeo = new THREE.BufferGeometry();
+    fbGeo.setAttribute('position', new THREE.BufferAttribute(fbp, 3));
+    fbGeo.setAttribute('aColor', new THREE.BufferAttribute(fbc, 3));
+    fbGeo.setAttribute('aSize', new THREE.BufferAttribute(fbs, 1));
+    fbGeo.setAttribute('aPhase', new THREE.BufferAttribute(fbph, 1));
+    this.fgBokehPts = new THREE.Points(fbGeo, this.bokehMat);
+    this.fgScene.add(this.fgBokehPts);
   }
 
   // 预先生成均匀分布的黄金角挂礼槽位（树底堆叠 + 树枝挂饰）
@@ -1839,14 +1866,14 @@ class ChristmasTreeWorld {
     return slot;
   }
 
-  // 获得某树局部坐标在屏幕上的像素位置（用于跨屏彗星追踪！）
-  getSlotScreenPos(localPos, rect) {
+  // 获得某树局部坐标在全屏画布上的像素位置（用于彗星追踪）
+  getSlotScreenPos(localPos) {
     this.treeRoot.updateMatrixWorld();
     const wp = localPos.clone().applyMatrix4(this.treeRoot.matrixWorld);
     wp.project(this.camera);
     return {
-      x: rect.left + (wp.x * 0.5 + 0.5) * rect.width,
-      y: rect.top + (-wp.y * 0.5 + 0.5) * rect.height
+      x: (wp.x * 0.5 + 0.5) * window.innerWidth,
+      y: (-wp.y * 0.5 + 0.5) * window.innerHeight
     };
   }
 
@@ -2173,6 +2200,15 @@ class ChristmasTreeWorld {
     }
     this.snowPoints.geometry.attributes.position.needsUpdate = true;
 
+    // 前景交错飘雪
+    const fgSnArr = this.fgSnowPoints.geometry.attributes.position.array;
+    for (let i = 0; i < this.fgSnowVel.length; i++) {
+      fgSnArr[i * 3] += Math.sin(elapsed * 0.75 + this.fgSnowPhase[i]) * dt * 0.55;
+      fgSnArr[i * 3 + 1] -= this.fgSnowVel[i] * dt;
+      if (fgSnArr[i * 3 + 1] < -1.5) fgSnArr[i * 3 + 1] = 21.5;
+    }
+    this.fgSnowPoints.geometry.attributes.position.needsUpdate = true;
+
     // 上升暖金散景光斑
     const bkArr = this.bokehPts.geometry.attributes.position.array;
     for (let i = 1; i < bkArr.length; i += 3) {
@@ -2180,6 +2216,13 @@ class ChristmasTreeWorld {
       if (bkArr[i] > 17) bkArr[i] = 0.2;
     }
     this.bokehPts.geometry.attributes.position.needsUpdate = true;
+
+    const fgBkArr = this.fgBokehPts.geometry.attributes.position.array;
+    for (let i = 1; i < fgBkArr.length; i += 3) {
+      fgBkArr[i] += dt * 0.42;
+      if (fgBkArr[i] > 16.5) fgBkArr[i] = 0.2;
+    }
+    this.fgBokehPts.geometry.attributes.position.needsUpdate = true;
 
     // 终局持续自动燃放烟花 + 树光波浪
     if (this.celebrating) {
@@ -2330,7 +2373,8 @@ class GiftGridWorld {
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.065;
     this.controls.enablePan = false;
-    this.controls.minDistance = 6.2;
+    this.controls.rotateSpeed = 0.72;
+    this.controls.minDistance = 7.5;
     this.controls.maxDistance = 26;
     this.controls.update();
 
@@ -2383,44 +2427,12 @@ class GiftGridWorld {
   }
 
   buildChamber() {
-    // 浮空能量冰环底座
-    this.stageRing = new THREE.Mesh(
-      new THREE.PlaneGeometry(10.8, 10.8),
-      new THREE.MeshBasicMaterial({
-        map: Textures.ring,
-        color: 0x93e6ff,
-        transparent: true,
-        opacity: 0.52,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false
-      })
-    );
-    this.stageRing.rotation.x = -Math.PI / 2;
-    this.stageRing.position.y = -4.6;
-    this.scene.add(this.stageRing);
-
-    // 立体矩阵全息边框提示线
+    // 极轻透立体矩阵微光边框（去除独立底座与尘盒，直接融入左侧星空雪夜）
     this.boundsLine = new THREE.LineSegments(
       new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)),
-      new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.2 })
+      new THREE.LineBasicMaterial({ color: 0x7dd3fc, transparent: true, opacity: 0.08 })
     );
     this.scene.add(this.boundsLine);
-
-    // 飘浮金色星尘
-    const dustCount = 240;
-    const dp = new Float32Array(dustCount * 3);
-    for (let i = 0; i < dustCount; i++) {
-      dp[i * 3] = (Math.random() - 0.5) * 18;
-      dp[i * 3 + 1] = (Math.random() - 0.5) * 16;
-      dp[i * 3 + 2] = (Math.random() - 0.5) * 18;
-    }
-    const dGeo = new THREE.BufferGeometry();
-    dGeo.setAttribute('position', new THREE.BufferAttribute(dp, 3));
-    this.chamberDust = new THREE.Points(dGeo, new THREE.PointsMaterial({
-      map: Textures.glow, color: 0xffe4a0, size: 0.28,
-      transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false
-    }));
-    this.scene.add(this.chamberDust);
   }
 
   // 3D 金色选中旋转光框 + 光环
@@ -2454,14 +2466,15 @@ class GiftGridWorld {
     const gs = CONFIG.gridSize;
     const size = (gs - 1) * CONFIG.spacing + 1.15;
     this.boundsLine.scale.set(size, size, size);
-    this.stageRing.position.y = -size * 0.54 - 0.3;
-    const scale = Math.max(0.85, size / 6.8);
-    this.stageRing.scale.setScalar(scale);
   }
 
   fitCameraDistance() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const aspect = w / Math.max(h, 1);
+    const aspectScale = aspect < 1 ? (1 / Math.max(aspect, 0.45)) * 0.86 : 1.0;
     const span = (CONFIG.gridSize - 1) * CONFIG.spacing + 1.4;
-    const dist = Math.max(8.5, span * 2.15);
+    const dist = Math.max(10.2, span * 2.45 * aspectScale);
     const dir = new THREE.Vector3(0.54, 0.38, 0.75).normalize();
     this.defaultCamPos.copy(dir.multiplyScalar(dist));
   }
@@ -2556,12 +2569,65 @@ class GiftGridWorld {
     this.clearHint();
   }
 
-  getPieceScreenPos(localPos, rect) {
+  getPieceScreenPos(localPos) {
     const wp = localPos.clone();
     wp.project(this.camera);
     return {
-      x: rect.left + (wp.x * 0.5 + 0.5) * rect.width,
-      y: rect.top + (-wp.y * 0.5 + 0.5) * rect.height
+      x: (wp.x * 0.5 + 0.5) * window.innerWidth,
+      y: (-wp.y * 0.5 + 0.5) * window.innerHeight
+    };
+  }
+
+  // 计算剩余礼物阵在屏幕上的最小紧致投影包围盒
+  getScreenBounds() {
+    if (this.remaining <= 0) return null;
+    const gs = CONFIG.gridSize;
+    let minX = Infinity, minY = Infinity, minZ = Infinity;
+    let maxX = -Infinity, maxY = -Infinity, maxZ = -Infinity;
+    let found = false;
+    for (let x = 0; x < gs; x++) {
+      for (let y = 0; y < gs; y++) {
+        for (let z = 0; z < gs; z++) {
+          const p = this.grid[x]?.[y]?.[z];
+          if (!p) continue;
+          found = true;
+          const pos = p.mesh.position;
+          if (pos.x < minX) minX = pos.x; if (pos.x > maxX) maxX = pos.x;
+          if (pos.y < minY) minY = pos.y; if (pos.y > maxY) maxY = pos.y;
+          if (pos.z < minZ) minZ = pos.z; if (pos.z > maxZ) maxZ = pos.z;
+        }
+      }
+    }
+    if (!found) return null;
+    const pad = 0.52;
+    minX -= pad; minY -= pad; minZ -= pad;
+    maxX += pad; maxY += pad; maxZ += pad;
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    let sMinX = Infinity, sMaxX = -Infinity, sMinY = Infinity, sMaxY = -Infinity;
+    const v = new THREE.Vector3();
+    for (let ix = 0; ix < 2; ix++) {
+      for (let iy = 0; iy < 2; iy++) {
+        for (let iz = 0; iz < 2; iz++) {
+          v.set(ix ? maxX : minX, iy ? maxY : minY, iz ? maxZ : minZ).project(this.camera);
+          const sx = (v.x * 0.5 + 0.5) * w;
+          const sy = (-v.y * 0.5 + 0.5) * h;
+          if (sx < sMinX) sMinX = sx; if (sx > sMaxX) sMaxX = sx;
+          if (sy < sMinY) sMinY = sy; if (sy > sMaxY) sMaxY = sy;
+        }
+      }
+    }
+    const pxPad = 6;
+    const left = Math.max(0, sMinX - pxPad);
+    const top = Math.max(0, sMinY - pxPad);
+    const right = Math.min(w, sMaxX + pxPad);
+    const bottom = Math.min(h, sMaxY + pxPad);
+    return {
+      left,
+      top,
+      width: Math.max(0, right - left),
+      height: Math.max(0, bottom - top)
     };
   }
 
@@ -2583,9 +2649,8 @@ class GiftGridWorld {
 
   handleTap(clientX, clientY) {
     if (this.isProcessing) return;
-    const rect = this.paneEl.getBoundingClientRect();
-    this.pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
-    this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+    this.pointer.x = (clientX / window.innerWidth) * 2 - 1;
+    this.pointer.y = -(clientY / window.innerHeight) * 2 + 1;
     this.raycaster.setFromCamera(this.pointer, this.camera);
 
     const hits = this.raycaster.intersectObjects(this.hitTargets, false);
@@ -2965,8 +3030,6 @@ class GiftGridWorld {
 
   update(dt, elapsed) {
     this.controls.update();
-    this.stageRing.rotation.z += dt * 0.12;
-    this.chamberDust.rotation.y += dt * 0.04;
 
     if (this.selCage.visible) {
       this.selCage.rotation.y += dt * 1.4;
@@ -3400,6 +3463,7 @@ class DualViewportApp {
 
     this.bindUI();
     this.bindPaneHighlight();
+    this.updateCameraViewOffsets();
 
     window.addEventListener('resize', () => this.onResize());
     this.clock = new THREE.Clock();
@@ -3412,66 +3476,83 @@ class DualViewportApp {
     this.renderer.setAnimationLoop((t) => this.frame(t));
   }
 
+  updateCameraViewOffsets() {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const isPortrait = h > w || w <= 740;
+
+    const treeCenterX = isPortrait ? w * 0.5 : w * 0.30;
+    const treeCenterY = isPortrait ? h * 0.31 : h * 0.53;
+    this.treeWorld.camera.aspect = w / Math.max(h, 1);
+    this.treeWorld.camera.setViewOffset(w, h, w * 0.5 - treeCenterX, h * 0.5 - treeCenterY, w, h);
+    this.treeWorld.camera.updateProjectionMatrix();
+
+    const gridCenterX = isPortrait ? w * 0.5 : w * 0.73;
+    const gridCenterY = isPortrait ? h * 0.72 : h * 0.50;
+    this.gridWorld.camera.aspect = w / Math.max(h, 1);
+    this.gridWorld.camera.setViewOffset(w, h, w * 0.5 - gridCenterX, h * 0.5 - gridCenterY, w, h);
+    this.gridWorld.camera.updateProjectionMatrix();
+  }
+
+  updateGridHitbox() {
+    const b = this.gridWorld.getScreenBounds();
+    if (!b || b.width < 4 || b.height < 4) {
+      this.paneGrid.style.pointerEvents = 'none';
+      this.paneGrid.style.width = '0px';
+      this.paneGrid.style.height = '0px';
+      return;
+    }
+    this.paneGrid.style.pointerEvents = 'auto';
+    this.paneGrid.style.left = `${b.left}px`;
+    this.paneGrid.style.top = `${b.top}px`;
+    this.paneGrid.style.width = `${b.width}px`;
+    this.paneGrid.style.height = `${b.height}px`;
+  }
+
   onResize() {
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+    this.gridWorld.fitCameraDistance();
+    this.updateCameraViewOffsets();
     this.bridge.resize();
   }
 
   handleCrossViewportMatch(matchedInfo, gained, combo) {
-    const gridRect = this.paneGrid.getBoundingClientRect();
-    const treeRect = this.paneTree.getBoundingClientRect();
-
-    // 在右侧中点弹出来分文字
-    if (matchedInfo.length > 0 && gridRect.width > 10) {
-      const mid = this.gridWorld.getPieceScreenPos(matchedInfo[0].localPos, gridRect);
+    if (matchedInfo.length > 0) {
+      const mid = this.gridWorld.getPieceScreenPos(matchedInfo[0].localPos);
       const label = combo > 1 ? `COMBO x${combo}! +${gained}` : `+${gained}`;
       this.bridge.spawnPopup(mid.x, mid.y - 18, label, combo > 1 ? '#67e8f9' : '#ffe082', combo > 1 ? 1.28 : 1.0);
     }
 
     matchedInfo.forEach((info, i) => {
       const slot = this.treeWorld.reserveGiftSlot();
-      const startPt = gridRect.width > 10
-        ? this.gridWorld.getPieceScreenPos(info.localPos, gridRect)
-        : { x: window.innerWidth * 0.75, y: window.innerHeight * 0.5 };
+      const startPt = this.gridWorld.getPieceScreenPos(info.localPos);
 
       setTimeout(() => {
         const colorHex = CONFIG.themes[info.type].glow;
-        if (this.layoutMode === 'split' && treeRect.width > 10 && gridRect.width > 10) {
-          this.bridge.spawnComet(
-            startPt,
-            () => this.treeWorld.getSlotScreenPos(slot.pos, this.paneTree.getBoundingClientRect()),
-            colorHex,
-            () => {
-              this.treeWorld.receiveGift(info.type, slot, this.gridWorld.totalInitial);
-              this.treeGifts++;
-              this.updateTreeHud();
-              this.emitWishDanmaku(colorHex);
-            }
-          );
-        } else {
-          // 单屏专注模式下直接瞬移挂载并爆开粒子
-          this.treeWorld.receiveGift(info.type, slot, this.gridWorld.totalInitial);
-          this.treeGifts++;
-          this.updateTreeHud();
-          setTimeout(() => this.emitWishDanmaku(colorHex), i * 160);
-        }
+        this.bridge.spawnComet(
+          startPt,
+          () => this.treeWorld.getSlotScreenPos(slot.pos),
+          colorHex,
+          () => {
+            this.treeWorld.receiveGift(info.type, slot, this.gridWorld.totalInitial);
+            this.treeGifts++;
+            this.updateTreeHud();
+            this.emitWishDanmaku(colorHex);
+          }
+        );
       }, i * 55);
     });
   }
 
   emitWishDanmaku(colorHex) {
     const wish = WishDeck.next();
-    this.bridge.spawnDanmaku(wish, colorHex, () => {
-      const treeRect = this.paneTree.getBoundingClientRect();
-      if (treeRect.width > 20 && treeRect.height > 20) return treeRect;
-      return {
-        left: 0,
-        top: 64,
-        width: window.innerWidth,
-        height: Math.max(220, window.innerHeight * 0.45)
-      };
-    });
+    this.bridge.spawnDanmaku(wish, colorHex, () => ({
+      left: 0,
+      top: 64,
+      width: window.innerWidth,
+      height: Math.max(240, window.innerHeight * 0.52)
+    }));
   }
 
   updateTreeHud() {}
@@ -3493,7 +3574,6 @@ class DualViewportApp {
       document.getElementById('celeb-desc').textContent = `最终献礼 ${this.treeGifts} 份 · 总分 ${this.gridWorld.score} · 可点"洗牌"继续或"再来一局"`;
     }
     document.getElementById('celebration-card').classList.add('show');
-    if (this.layoutMode === 'grid') this.setLayout('split');
   }
 
   startTimer() {
@@ -3583,27 +3663,10 @@ class DualViewportApp {
         this.gridWorld.shuffleRemaining();
       }
     });
-    document.getElementById('btn-reset-grid-cam').addEventListener('click', () => this.gridWorld.resetCamera());
-  }
-
-  renderPane(paneEl, world) {
-    const rect = paneEl.getBoundingClientRect();
-    if (rect.width < 2 || rect.height < 2) return;
-    const h = window.innerHeight;
-    const left = rect.left;
-    const bottom = h - rect.bottom;
-    const w = rect.width;
-    const ph = rect.height;
-
-    if (Math.abs(world.camera.aspect - w / ph) > 0.001) {
-      world.camera.aspect = w / ph;
-      world.camera.updateProjectionMatrix();
-    }
-
-    this.renderer.setViewport(left, bottom, w, ph);
-    this.renderer.setScissor(left, bottom, w, ph);
-    this.renderer.clearDepth();
-    this.renderer.render(world.scene, world.camera);
+    document.getElementById('btn-reset-grid-cam').addEventListener('click', () => {
+      this.gridWorld.resetCamera();
+      this.treeWorld.resetCamera();
+    });
   }
 
   frame(time) {
@@ -3613,18 +3676,24 @@ class DualViewportApp {
 
     this.treeWorld.update(dt, elapsed);
     this.gridWorld.update(dt, elapsed);
+    this.updateGridHitbox();
     this.bridge.update(dt);
 
+    const w = window.innerWidth;
+    const h = window.innerHeight;
     this.renderer.setScissorTest(false);
+    this.renderer.setViewport(0, 0, w, h);
     this.renderer.clear(true, true, true);
-    this.renderer.setScissorTest(true);
 
-    if (this.layoutMode === 'split' || this.layoutMode === 'tree') {
-      this.renderPane(this.paneTree, this.treeWorld);
-    }
-    if (this.layoutMode === 'split' || this.layoutMode === 'grid') {
-      this.renderPane(this.paneGrid, this.gridWorld);
-    }
+    // 第一层：全屏圣诞树、星空、雪花与烟花
+    this.renderer.render(this.treeWorld.scene, this.treeWorld.camera);
+
+    // 第二层：同空间无边界融合的独立礼物方阵
+    this.renderer.clearDepth();
+    this.renderer.render(this.gridWorld.scene, this.gridWorld.camera);
+
+    // 第三层：穿插在礼物方阵前方的飘雪与暖金微尘
+    this.renderer.render(this.treeWorld.fgScene, this.treeWorld.camera);
   }
 }
 
