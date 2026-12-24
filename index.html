@@ -128,102 +128,7 @@ html
     margin-top: 2px;
   }
 
-  /* 中央实时数据胶囊 */
-  .stats-strip {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 10px;
-    border-radius: 14px;
-    background: rgba(255,255,255,0.045);
-    border: 1px solid rgba(255,255,255,0.09);
-  }
-  .stat-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0 8px;
-    position: relative;
-  }
-  .stat-item:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    right: -3px;
-    top: 18%;
-    height: 64%;
-    width: 1px;
-    background: rgba(255,255,255,0.12);
-  }
-  .stat-label {
-    font-size: 0.56rem;
-    color: var(--text-dim);
-    letter-spacing: 0.8px;
-    white-space: nowrap;
-  }
-  .stat-val {
-    font-family: "SF Mono", "Menlo", "Courier New", monospace;
-    font-size: 0.98rem;
-    font-weight: 700;
-    line-height: 1.15;
-    white-space: nowrap;
-  }
-  .c-gold { color: var(--gold); text-shadow: 0 0 10px rgba(255,217,125,0.45); }
-  .c-emerald { color: var(--emerald); text-shadow: 0 0 10px rgba(52,211,153,0.45); }
-  .c-rose { color: var(--rose); text-shadow: 0 0 10px rgba(251,113,133,0.4); }
-  .c-cyan { color: var(--cyan); text-shadow: 0 0 10px rgba(103,232,249,0.4); }
 
-  /* 右侧模式/工具按钮 */
-  .top-actions {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-  .seg-group {
-    display: flex;
-    padding: 3px;
-    border-radius: 12px;
-    background: rgba(0,0,0,0.32);
-    border: 1px solid rgba(255,255,255,0.1);
-  }
-  .seg-btn {
-    border: none;
-    background: transparent;
-    color: rgba(255,255,255,0.7);
-    font-size: 0.72rem;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 9px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-    min-height: 30px;
-  }
-  .seg-btn:hover { color: #fff; }
-  .seg-btn.active {
-    background: linear-gradient(135deg, rgba(245,158,11,0.42), rgba(225,29,72,0.38));
-    color: #fff8e2;
-    box-shadow: 0 2px 10px rgba(245,158,11,0.28), inset 0 1px 0 rgba(255,255,255,0.25);
-  }
-
-  .icon-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    border: 1px solid var(--glass-border);
-    background: rgba(255,255,255,0.07);
-    color: #fff3d2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-size: 0.92rem;
-    flex-shrink: 0;
-  }
-  .icon-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,230,160,0.45); }
-  .icon-btn:active { transform: scale(0.93); }
-  .icon-btn.muted { opacity: 0.5; color: #aaa; }
 
   /* 双独立视口交互层 */
   #split-workspace {
@@ -244,15 +149,7 @@ html
     height: 100%;
     pointer-events: auto;
     touch-action: none;
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 40px rgba(0,0,0,0.35);
     overflow: hidden;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-  }
-  .viewport-pane.dragging-active {
-    border-color: rgba(255, 217, 125, 0.42);
-    box-shadow: inset 0 1px 0 rgba(255,245,200,0.22), inset 0 0 36px rgba(255,190,60,0.08);
   }
 
   #pane-tree {
@@ -273,136 +170,7 @@ html
   body.layout-grid #pane-grid { width: 100% !important; height: 100% !important; flex: 1; display: block; }
   body.layout-grid #pane-tree, body.layout-grid #split-divider { display: none !important; }
 
-  /* 可拖拽毛玻璃分屏分隔条 */
-  #split-divider {
-    width: 14px;
-    height: 100%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: col-resize;
-    pointer-events: auto;
-    touch-action: none;
-    position: relative;
-    z-index: 15;
-  }
-  .divider-line {
-    width: 2px;
-    height: 82%;
-    border-radius: 2px;
-    background: linear-gradient(180deg,
-      rgba(255,255,255,0) 0%,
-      rgba(103,232,249,0.45) 25%,
-      rgba(255,217,125,0.65) 50%,
-      rgba(192,132,252,0.45) 75%,
-      rgba(255,255,255,0) 100%);
-    box-shadow: 0 0 14px rgba(255,217,125,0.4);
-  }
-  .divider-handle {
-    position: absolute;
-    width: 10px;
-    height: 54px;
-    border-radius: 99px;
-    background: rgba(255, 244, 210, 0.22);
-    border: 1px solid rgba(255, 232, 168, 0.55);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 0 16px rgba(255,200,80,0.35);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    transition: transform 0.15s, background 0.15s;
-  }
-  #split-divider:hover .divider-handle,
-  #split-divider.resizing .divider-handle {
-    transform: scale(1.18);
-    background: rgba(255, 217, 125, 0.42);
-  }
-  .divider-handle i {
-    width: 3px;
-    height: 3px;
-    border-radius: 50%;
-    background: #fff6db;
-    display: block;
-  }
 
-  /* 视口角标徽章 */
-  .pane-badge {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 20;
-    pointer-events: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(8, 14, 26, 0.48);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.12);
-    font-size: 0.72rem;
-    color: rgba(255,248,230,0.9);
-    letter-spacing: 0.5px;
-  }
-  .badge-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-  .dot-tree { background: #34d399; box-shadow: 0 0 10px #34d399; }
-  .dot-grid { background: #67e8f9; box-shadow: 0 0 10px #67e8f9; }
-  .pane-badge small {
-    color: rgba(255,255,255,0.48);
-    font-size: 0.64rem;
-    margin-left: 2px;
-  }
-
-  /* 树能量进度浮标（左视口右上角） */
-  .tree-energy-card {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 20;
-    pointer-events: none;
-    padding: 7px 12px;
-    border-radius: 14px;
-    background: rgba(8, 14, 26, 0.48);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.12);
-    min-width: 128px;
-  }
-  .energy-top {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.64rem;
-    color: rgba(255,244,214,0.82);
-    margin-bottom: 5px;
-  }
-  .energy-top b {
-    font-family: monospace;
-    color: var(--gold);
-  }
-  .energy-bar {
-    height: 5px;
-    width: 100%;
-    border-radius: 99px;
-    background: rgba(255,255,255,0.12);
-    overflow: hidden;
-  }
-  .energy-fill {
-    height: 100%;
-    width: 0%;
-    border-radius: 99px;
-    background: linear-gradient(90deg, #10b981, #ffd166, #fb7185);
-    box-shadow: 0 0 10px rgba(255,209,102,0.8);
-    transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
 
   /* 每个视口底部的极简触控工具栏 */
   .pane-toolbar {
@@ -525,83 +293,7 @@ html
     color: #fff9e6;
   }
 
-  /* 右上角礼物图例小弹窗（可展开） */
-  #legend-popover {
-    display: none;
-    position: fixed;
-    top: calc(var(--topbar-h) + 22px);
-    right: 16px;
-    z-index: 40;
-    width: 268px;
-    padding: 14px;
-    border-radius: 18px;
-    background: rgba(10, 15, 28, 0.84);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid rgba(255,255,255,0.16);
-    box-shadow: 0 18px 46px rgba(0,0,0,0.6);
-  }
-  #legend-popover.open { display: block; }
-  #legend-popover h3 {
-    font-size: 0.84rem;
-    color: var(--gold);
-    margin-bottom: 8px;
-    letter-spacing: 0.8px;
-  }
-  .legend-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 6px 8px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.05);
-    font-size: 0.7rem;
-    color: rgba(255,248,232,0.88);
-  }
-  .legend-swatch {
-    width: 12px;
-    height: 12px;
-    border-radius: 4px;
-    flex-shrink: 0;
-  }
-  .legend-tip {
-    font-size: 0.68rem;
-    line-height: 1.5;
-    color: rgba(255,255,255,0.66);
-  }
 
-  /* 选中状态微型提示胶囊（位于右侧上方） */
-  #selection-hint {
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 20;
-    pointer-events: none;
-    padding: 6px 12px;
-    border-radius: 999px;
-    background: rgba(8, 14, 26, 0.52);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255,255,255,0.12);
-    font-size: 0.68rem;
-    color: rgba(255,244,216,0.82);
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: all 0.2s;
-  }
-  #selection-hint.active {
-    border-color: rgba(255,217,125,0.65);
-    background: rgba(58, 36, 10, 0.58);
-    color: #fff6d6;
-    box-shadow: 0 0 18px rgba(255,190,60,0.3);
-  }
 
   /* 终局庆典浮层 */
   #celebration-card {
@@ -730,10 +422,6 @@ html
   @media (orientation: portrait), (max-width: 740px) {
     :root { --topbar-h: 54px; }
     .brand span { display: none; }
-    .stats-strip { gap: 2px; padding: 3px 6px; }
-    .stat-item { padding: 0 5px; }
-    .stat-val { font-size: 0.84rem; }
-    .seg-btn { padding: 5px 8px; font-size: 0.66rem; }
 
     #split-workspace {
       flex-direction: column;
@@ -747,34 +435,7 @@ html
       flex: 1;
       height: auto;
     }
-    #split-divider {
-      width: 100%;
-      height: 14px;
-      cursor: row-resize;
-    }
-    .divider-line {
-      width: 82%;
-      height: 2px;
-      background: linear-gradient(90deg,
-        rgba(255,255,255,0) 0%,
-        rgba(103,232,249,0.45) 25%,
-        rgba(255,217,125,0.65) 50%,
-        rgba(192,132,252,0.45) 75%,
-        rgba(255,255,255,0) 100%);
-    }
-    .divider-handle {
-      width: 54px;
-      height: 10px;
-      flex-direction: row;
-    }
-    .pane-badge small { display: none; }
     .inline-slider input[type="range"] { width: 58px; }
-  }
-
-  @media (max-width: 560px) {
-    .brand { display: none; }
-    .stat-item:nth-child(4) { display: none; } /* 窄屏省略连击标签空间时保留核心项 */
-    .icon-btn { width: 32px; height: 32px; }
   }
 </style>
 
@@ -807,98 +468,17 @@ html
     <h1>Merry Christmas</h1>
     <span>DUAL VIEWPORT · PARTICLE TREE</span>
   </div>
-
-  <div class="stats-strip">
-    <div class="stat-item">
-      <div class="stat-label">得分</div>
-      <div class="stat-val c-gold" id="stat-score">0</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-label">树上献礼</div>
-      <div class="stat-val c-emerald" id="stat-tree">0</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-label">剩余</div>
-      <div class="stat-val c-rose" id="stat-left">0</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-label">连击</div>
-      <div class="stat-val c-cyan" id="stat-combo">x1</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-label">用时</div>
-      <div class="stat-val c-gold" id="stat-time">00:00</div>
-    </div>
-  </div>
-
-  <div class="top-actions">
-    <div class="seg-group" id="layout-switch">
-      <button class="seg-btn active" data-layout="split">分屏双控</button>
-      <button class="seg-btn" data-layout="tree">圣诞树</button>
-      <button class="seg-btn" data-layout="grid">礼物阵</button>
-    </div>
-    <button class="icon-btn" id="btn-audio" title="音效开关">🔊</button>
-    <button class="icon-btn" id="btn-legend" title="礼物图例与操作说明">?</button>
-    <button class="icon-btn" id="btn-reset-top" title="重新开始">↻</button>
-  </div>
 </header>
-
-<!-- 礼物图例说明浮层 -->
-<div id="legend-popover">
-  <h3>礼物种类与双屏玩法</h3>
-  <div class="legend-grid" id="legend-list"></div>
-  <div class="legend-tip">
-    • <b>左侧/上方视口</b>：单指独立旋转 360° 观赏发光粒子圣诞树，双指缩放。<br>
-    • <b>右侧/下方视口</b>：独立旋转寻找三连礼物，点选两个相邻礼物交换。<br>
-    • <b>中央分隔条</b>：可左右（或上下）拖动自由调节分屏比例。<br>
-    • 每次消除都会向旋转中的圣诞树发射流光彗星并点亮礼物，同时飘出对应数量的许愿弹幕；全部消除或无解时触发盛大烟花庆典！
-  </div>
-</div>
 
 <div id="toast"></div>
 
 <!-- 双独立视口交互区 -->
 <main id="split-workspace">
   <!-- 左侧：圣诞树独立视口 -->
-  <section class="viewport-pane" id="pane-tree">
-    <div class="pane-badge">
-      <span class="badge-dot dot-tree"></span>
-      <span>星尘圣诞树</span>
-      <small>独立 360° 环绕</small>
-    </div>
-
-    <div class="tree-energy-card">
-      <div class="energy-top">
-        <span>点亮能量</span>
-        <b id="tree-energy-pct">0%</b>
-      </div>
-      <div class="energy-bar"><div class="energy-fill" id="tree-energy-fill"></div></div>
-    </div>
-
-    <div class="pane-toolbar">
-      <div class="tb-cluster">
-        <button class="pill-btn warm" id="btn-firework">🎆 绽放烟花</button>
-        <button class="pill-btn" id="btn-autorotate-tree">⟳ 自转</button>
-        <button class="pill-btn" id="btn-reset-tree-cam">⌖ 复位</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 可拖拽分隔条 -->
-  <div id="split-divider" title="拖动调整左右视口比例">
-    <div class="divider-line"></div>
-    <div class="divider-handle"><i></i><i></i><i></i></div>
-  </div>
+  <section class="viewport-pane" id="pane-tree"></section>
 
   <!-- 右侧：礼物消消乐独立视口 -->
   <section class="viewport-pane" id="pane-grid">
-    <div class="pane-badge">
-      <span class="badge-dot dot-grid"></span>
-      <span>立体礼物阵</span>
-      <small>独立旋转 · 点选相邻交换</small>
-    </div>
-
-    <div id="selection-hint">✨ 点选礼物开始交换</div>
 
     <div class="pane-toolbar">
       <div class="tb-cluster">
@@ -1011,14 +591,7 @@ const WishDeck = (() => {
   };
 })();
 
-// 填充礼物图例弹窗
-const legendList = document.getElementById('legend-list');
-CONFIG.themes.forEach(t => {
-  const el = document.createElement('div');
-  el.className = 'legend-item';
-  el.innerHTML = `<span class="legend-swatch" style="background:${t.swatch}"></span><span>${t.name}</span>`;
-  legendList.appendChild(el);
-});
+
 
 let toastTimer = null;
 function showToast(msg, ms = 1800) {
@@ -1705,14 +1278,18 @@ class ChristmasTreeWorld {
     }
     snowGeo.computeVertexNormals();
     const snowMat = new THREE.MeshStandardMaterial({
-      color: 0x6f8fb0,
-      roughness: 0.9,
-      metalness: 0.04,
-      emissive: 0x061424,
-      emissiveIntensity: 0.2
+      color: 0x1d3552,
+      roughness: 0.85,
+      metalness: 0.05,
+      emissive: 0x030b16,
+      emissiveIntensity: 0.08,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false
     });
     const snowBase = new THREE.Mesh(snowGeo, snowMat);
     snowBase.position.y = -0.34;
+    snowBase.renderOrder = -2;
     this.treeRoot.add(snowBase);
 
     // 地面金青发光魔法雪花环
@@ -1721,7 +1298,7 @@ class ChristmasTreeWorld {
       new THREE.MeshBasicMaterial({
         map: Textures.ring,
         transparent: true,
-        opacity: 0.34,
+        opacity: 0.2,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       })
@@ -1753,7 +1330,7 @@ class ChristmasTreeWorld {
     rGeo.setAttribute('aColor', new THREE.BufferAttribute(rc, 3));
     rGeo.setAttribute('aSize', new THREE.BufferAttribute(rs, 1));
     rGeo.setAttribute('aPhase', new THREE.BufferAttribute(rph, 1));
-    this.baseHaloMat = this.makeGlowPointMaterial(0.45);
+    this.baseHaloMat = this.makeGlowPointMaterial(0.3);
     this.baseHaloPts = new THREE.Points(rGeo, this.baseHaloMat);
     this.baseHaloPts.renderOrder = 1;
     this.treeRoot.add(this.baseHaloPts);
@@ -1765,7 +1342,7 @@ class ChristmasTreeWorld {
         map: Textures.glow,
         color: 0xffc668,
         transparent: true,
-        opacity: 0.13,
+        opacity: 0.07,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       })
@@ -3056,10 +2633,6 @@ class GiftGridWorld {
     this.selCage.visible = true;
     this.selCage.position.copy(piece.mesh.position);
     this.showNeighborDots(x, y, z);
-
-    const hintEl = document.getElementById('selection-hint');
-    hintEl.classList.add('active');
-    hintEl.textContent = `已选 [${CONFIG.themes[piece.type].name}] · 再点亮标相邻礼盒交换`;
   }
 
   deselect() {
@@ -3070,9 +2643,6 @@ class GiftGridWorld {
     this.selected = null;
     this.selCage.visible = false;
     this.clearNeighborDots();
-    const hintEl = document.getElementById('selection-hint');
-    hintEl.classList.remove('active');
-    hintEl.textContent = '✨ 点选礼物开始交换';
   }
 
   showNeighborDots(x, y, z) {
@@ -3485,22 +3055,26 @@ class CometBridgeFX {
     if (!bounds || bounds.width < 20 || bounds.height < 20) return;
 
     const ctx = this.ctx;
-    const compact = bounds.width < 420;
-    const fontSize = compact ? 12 : 14;
-    const font = `600 ${fontSize}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    const compact = bounds.width < 460;
+    const depth = 0.92 + Math.random() * 0.24;
+    const fontSize = Math.round((compact ? 17 : 22) * depth);
+    const font = `700 ${fontSize}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, sans-serif`;
+    const icons = ['❄️', '✨', '🎄', '🌟', '🔔', '🎁'];
+    const icon = icons[Math.floor(Math.random() * icons.length)];
+
     ctx.save();
     ctx.font = font;
-    const fullText = `✦ ${text}`;
+    const fullText = `${icon} ${text}`;
     const textW = ctx.measureText(fullText).width;
     ctx.restore();
 
-    const padX = compact ? 10 : 13;
-    const height = compact ? 26 : 30;
+    const padX = compact ? 15 : 22;
+    const height = Math.round((compact ? 38 : 48) * depth);
     const width = textW + padX * 2;
-    const laneH = height + 8;
+    const laneH = height + (compact ? 14 : 18);
 
-    const topSafe = bounds.top + 60;
-    const bottomSafe = bounds.top + bounds.height - 70;
+    const topSafe = bounds.top + 56;
+    const bottomSafe = bounds.top + bounds.height - 68;
     const usableH = Math.max(laneH * 2, bottomSafe - topSafe);
     const laneCount = Math.max(2, Math.floor(usableH / laneH));
 
@@ -3516,28 +3090,31 @@ class CometBridgeFX {
           maxRight = Math.max(maxRight, d.x + d.width);
         }
       }
-      if (maxRight < bestRightEdge - 12) {
+      if (maxRight < bestRightEdge - 16) {
         bestRightEdge = maxRight;
         candidates.length = 0;
         candidates.push(lane);
-      } else if (Math.abs(maxRight - bestRightEdge) <= 12) {
+      } else if (Math.abs(maxRight - bestRightEdge) <= 16) {
         candidates.push(lane);
       }
     }
     bestLane = candidates[Math.floor(Math.random() * candidates.length)];
 
-    const baseX = bounds.left + bounds.width + 10;
-    const startX = bestRightEdge > bounds.left + bounds.width - 14
-      ? Math.max(baseX, bestRightEdge + 18)
+    const baseX = bounds.left + bounds.width + 16;
+    const startX = bestRightEdge > bounds.left + bounds.width - 12
+      ? Math.max(baseX, bestRightEdge + 28)
       : baseX;
 
-    const y = topSafe + bestLane * laneH + (Math.random() * 4 - 2);
-    const speed = Math.max(88, Math.min(175, bounds.width * 0.25)) + Math.random() * 24;
-    const color = '#' + new THREE.Color(colorHex).getHexString();
+    const y = topSafe + bestLane * laneH + (Math.random() * 6 - 3);
+    const speed = (Math.max(118, Math.min(220, bounds.width * 0.31)) + Math.random() * 34) * depth;
+    const baseColor = new THREE.Color(colorHex);
+    const color = '#' + baseColor.getHexString();
+    const lightColor = '#' + baseColor.clone().lerp(new THREE.Color(0xffffff), 0.55).getHexString();
 
     this.danmakus.push({
       text: fullText,
       color,
+      lightColor,
       font,
       fontSize,
       width,
@@ -3547,6 +3124,12 @@ class CometBridgeFX {
       x: startX,
       y,
       speed,
+      depth,
+      age: 0,
+      waveAmp: 5 + Math.random() * 6,
+      waveFreq: 2.1 + Math.random() * 1.4,
+      phase: Math.random() * Math.PI * 2,
+      sparks: [],
       getBounds
     });
   }
@@ -3636,18 +3219,49 @@ class CometBridgeFX {
       if (pop.life <= 0) this.popups.splice(i, 1);
     }
 
-    // 许愿弹幕横向飘过
+    // 许愿弹幕流光波浪飘过
     for (let i = this.danmakus.length - 1; i >= 0; i--) {
       const d = this.danmakus[i];
-      d.x -= d.speed * dt;
+      d.age += dt;
       const b = d.getBounds();
-      if (!b || b.width < 10 || d.x + d.width < b.left - 24) {
+      if (!b || b.width < 10 || d.x + d.width < b.left - 80) {
         this.danmakus.splice(i, 1);
         continue;
       }
 
+      // 变速缓动：入场轻快，中间从容，离场加速划过
+      const totalSpan = b.width + d.width + 60;
+      const prog = Math.max(0, Math.min(1, (b.left + b.width + 20 - d.x) / totalSpan));
+      const speedMult = 1.42 - 0.62 * Math.sin(prog * Math.PI);
+      d.x -= d.speed * speedMult * dt;
+
+      const waveY = Math.sin(d.age * d.waveFreq + d.phase) * d.waveAmp;
+      const tilt = Math.cos(d.age * d.waveFreq + d.phase) * 0.022;
+      const enterPop = Math.min(1, d.age / 0.36);
+      const popScale = 0.86 + 0.14 * (1 - Math.pow(1 - enterPop, 3));
+
+      // 在弹幕尾端喷洒细碎星尘
+      if (Math.random() < 0.45 && d.x < b.left + b.width) {
+        d.sparks.push({
+          x: d.x + d.width + (Math.random() - 0.5) * 8,
+          y: d.y + waveY + d.height * (0.2 + Math.random() * 0.6),
+          vx: 24 + Math.random() * 34,
+          vy: (Math.random() - 0.5) * 22,
+          r: 1.4 + Math.random() * 2.1,
+          life: 0.48,
+          maxLife: 0.48
+        });
+      }
+      for (let s = d.sparks.length - 1; s >= 0; s--) {
+        const sp = d.sparks[s];
+        sp.life -= dt;
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        if (sp.life <= 0) d.sparks.splice(s, 1);
+      }
+
       // 靠近左右视口边缘时柔和淡入淡出
-      const fadeZone = Math.min(64, b.width * 0.18);
+      const fadeZone = Math.min(72, b.width * 0.2);
       const enterDist = (b.left + b.width) - d.x;
       const exitDist = (d.x + d.width) - b.left;
       const alpha = Math.max(0, Math.min(1, enterDist / fadeZone, exitDist / fadeZone));
@@ -3658,9 +3272,35 @@ class CometBridgeFX {
       ctx.rect(b.left, b.top, b.width, b.height);
       ctx.clip();
 
-      ctx.globalAlpha = alpha * 0.94;
+      // 绘制拖尾流光与星尘
+      for (let s = 0; s < d.sparks.length; s++) {
+        const sp = d.sparks[s];
+        ctx.globalAlpha = alpha * (sp.life / sp.maxLife) * 0.85;
+        ctx.fillStyle = s % 2 === 0 ? d.lightColor : '#ffe9a8';
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const cx = d.x + d.width * 0.5;
+      const cy = d.y + waveY + d.height * 0.5;
+      ctx.translate(cx, cy);
+      ctx.rotate(tilt);
+      ctx.scale(popScale, popScale);
+      ctx.translate(-cx, -cy);
+
       const r = d.height / 2;
-      const x0 = d.x, y0 = d.y, w = d.width, h = d.height;
+      const x0 = d.x, y0 = d.y + waveY, w = d.width, h = d.height;
+
+      // 右侧拉丝彗尾光晕
+      const tailGrad = ctx.createLinearGradient(x0 + w - 20, y0, x0 + w + 68, y0);
+      tailGrad.addColorStop(0, d.color);
+      tailGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.globalAlpha = alpha * 0.28;
+      ctx.fillStyle = tailGrad;
+      ctx.fillRect(x0 + w - 16, y0 + h * 0.28, 84, h * 0.44);
+
+      // 立体流光胶囊底板
       ctx.beginPath();
       ctx.moveTo(x0 + r, y0);
       ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
@@ -3669,21 +3309,49 @@ class CometBridgeFX {
       ctx.arcTo(x0, y0, x0 + w, y0, r);
       ctx.closePath();
 
-      ctx.fillStyle = 'rgba(8, 14, 28, 0.62)';
+      const bgGrad = ctx.createLinearGradient(x0, y0, x0 + w, y0 + h);
+      bgGrad.addColorStop(0, 'rgba(14, 22, 44, 0.82)');
+      bgGrad.addColorStop(0.55, 'rgba(20, 28, 56, 0.72)');
+      bgGrad.addColorStop(1, 'rgba(10, 16, 32, 0.78)');
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.shadowColor = d.color;
+      ctx.shadowBlur = 18;
+      ctx.fillStyle = bgGrad;
       ctx.fill();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = d.color;
-      ctx.globalAlpha = alpha * 0.68;
+      ctx.restore();
+
+      // 霓虹流光描边
+      const borderGrad = ctx.createLinearGradient(x0, y0, x0 + w, y0);
+      borderGrad.addColorStop(0, '#fff4cc');
+      borderGrad.addColorStop(0.45, d.color);
+      borderGrad.addColorStop(1, 'rgba(255, 255, 255, 0.22)');
+      ctx.globalAlpha = alpha * 0.92;
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = borderGrad;
       ctx.stroke();
 
+      // 顶部高光玻璃反光条
+      ctx.globalAlpha = alpha * 0.24;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(x0 + r * 0.65, y0 + 2.5, w - r * 1.3, h * 0.26, 99) : ctx.fillRect(x0 + r * 0.7, y0 + 3, w - r * 1.4, 3);
+      ctx.fill();
+
+      // 大字号渐变发光祝福文字
+      const textGrad = ctx.createLinearGradient(x0, y0, x0 + w, y0);
+      textGrad.addColorStop(0, '#ffffff');
+      textGrad.addColorStop(0.5, '#fff5d1');
+      textGrad.addColorStop(1, d.lightColor);
       ctx.globalAlpha = alpha;
       ctx.font = d.font;
       ctx.textBaseline = 'middle';
       ctx.textAlign = 'left';
       ctx.shadowColor = d.color;
-      ctx.shadowBlur = 10;
-      ctx.fillStyle = '#fff8e7';
-      ctx.fillText(d.text, x0 + d.padX, y0 + h / 2 + 0.5);
+      ctx.shadowBlur = 14;
+      ctx.fillStyle = textGrad;
+      ctx.fillText(d.text, x0 + d.padX, y0 + h / 2 + 1);
       ctx.restore();
     }
   }
@@ -3725,17 +3393,12 @@ class DualViewportApp {
         document.getElementById('size-chips').classList.add('locked');
         this.startTimer();
       },
-      onStats: (score, left, combo) => {
-        document.getElementById('stat-score').textContent = score;
-        document.getElementById('stat-left').textContent = left;
-        document.getElementById('stat-combo').textContent = `x${Math.max(1, combo)}`;
-      },
+      onStats: () => {},
       onMatch: (matchedInfo, gained, combo) => this.handleCrossViewportMatch(matchedInfo, gained, combo),
       onEnd: (kind) => this.handleEndGame(kind)
     });
 
     this.bindUI();
-    this.bindDividerResize();
     this.bindPaneHighlight();
 
     window.addEventListener('resize', () => this.onResize());
@@ -3811,12 +3474,7 @@ class DualViewportApp {
     });
   }
 
-  updateTreeHud() {
-    document.getElementById('stat-tree').textContent = this.treeGifts;
-    const pct = Math.min(100, Math.round((this.treeGifts / Math.max(1, this.gridWorld.totalInitial)) * 100));
-    document.getElementById('tree-energy-pct').textContent = `${pct}%`;
-    document.getElementById('tree-energy-fill').style.width = `${pct}%`;
-  }
+  updateTreeHud() {}
 
   handleEndGame(kind) {
     this.stopTimer();
@@ -3825,9 +3483,11 @@ class DualViewportApp {
     this.treeWorld.launchFireworkSalvo(4);
     this.audio.playCelebrationJingle();
 
+    const m = String(Math.floor(this.timerSec / 60)).padStart(2, '0');
+    const s = String(this.timerSec % 60).padStart(2, '0');
     if (kind === 'perfect') {
       document.getElementById('celeb-title').textContent = '🎄 完美清空！圣诞树已璀璨绽放！';
-      document.getElementById('celeb-desc').textContent = `你为圣诞树献上了全部 ${this.treeGifts} 份立体礼物 · 总分 ${this.gridWorld.score} · 用时 ${document.getElementById('stat-time').textContent}`;
+      document.getElementById('celeb-desc').textContent = `你为圣诞树献上了全部 ${this.treeGifts} 份立体礼物 · 总分 ${this.gridWorld.score} · 用时 ${m}:${s}`;
     } else {
       document.getElementById('celeb-title').textContent = '🎆 无可再消！庆典烟花已点燃！';
       document.getElementById('celeb-desc').textContent = `最终献礼 ${this.treeGifts} 份 · 总分 ${this.gridWorld.score} · 可点"洗牌"继续或"再来一局"`;
@@ -3840,9 +3500,6 @@ class DualViewportApp {
     this.stopTimer();
     this.timerHandle = setInterval(() => {
       this.timerSec++;
-      const m = String(Math.floor(this.timerSec / 60)).padStart(2, '0');
-      const s = String(this.timerSec % 60).padStart(2, '0');
-      document.getElementById('stat-time').textContent = `${m}:${s}`;
     }, 1000);
   }
   stopTimer() {
@@ -3853,7 +3510,6 @@ class DualViewportApp {
     this.audio.stopJingle();
     this.stopTimer();
     this.timerSec = 0;
-    document.getElementById('stat-time').textContent = '00:00';
     document.getElementById('celebration-card').classList.remove('show');
     document.getElementById('size-chips').classList.remove('locked');
     this.treeGifts = 0;
@@ -3886,39 +3542,6 @@ class DualViewportApp {
     });
   }
 
-  bindDividerResize() {
-    const divider = document.getElementById('split-divider');
-    const ws = document.getElementById('split-workspace');
-    let resizing = false;
-
-    divider.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      resizing = true;
-      divider.classList.add('resizing');
-      divider.setPointerCapture(e.pointerId);
-    });
-
-    divider.addEventListener('pointermove', (e) => {
-      if (!resizing) return;
-      const rect = ws.getBoundingClientRect();
-      const isVertical = window.matchMedia('(orientation: portrait), (max-width: 740px)').matches;
-      if (isVertical) {
-        const pct = Math.min(72, Math.max(28, ((e.clientY - rect.top) / rect.height) * 100));
-        document.documentElement.style.setProperty('--split-ratio-v', `${pct}%`);
-      } else {
-        const pct = Math.min(72, Math.max(28, ((e.clientX - rect.left) / rect.width) * 100));
-        document.documentElement.style.setProperty('--split-ratio', `${pct}%`);
-      }
-    });
-
-    const endResize = () => {
-      resizing = false;
-      divider.classList.remove('resizing');
-    };
-    divider.addEventListener('pointerup', endResize);
-    divider.addEventListener('pointercancel', endResize);
-  }
-
   bindUI() {
     // 防止工具栏内部滑动/点击冒泡到 OrbitControls
     document.querySelectorAll('.tb-cluster, .pane-toolbar button, .pane-toolbar input').forEach(el => {
@@ -3927,51 +3550,11 @@ class DualViewportApp {
       });
     });
 
-    // 布局切换
-    document.querySelectorAll('#layout-switch .seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => this.setLayout(btn.dataset.layout));
-    });
-
-    // 音效
-    document.getElementById('btn-audio').addEventListener('click', (e) => {
-      const on = this.audio.toggle();
-      e.currentTarget.textContent = on ? '🔊' : '🔇';
-      e.currentTarget.classList.toggle('muted', !on);
-      if (on) this.audio.unlock();
-      showToast(on ? '音效已开启' : '音效已静音');
-    });
-
-    // 图例说明
-    document.getElementById('btn-legend').addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.getElementById('legend-popover').classList.toggle('open');
-    });
-    document.addEventListener('click', (e) => {
-      const pop = document.getElementById('legend-popover');
-      if (pop.classList.contains('open') && !pop.contains(e.target) && e.target.id !== 'btn-legend') {
-        pop.classList.remove('open');
-      }
-    });
-
-    // 重置 / 再来一局
-    document.getElementById('btn-reset-top').addEventListener('click', () => this.resetGame());
+    // 再来一局
     document.getElementById('btn-replay').addEventListener('click', () => this.resetGame());
     document.getElementById('btn-keep-watch').addEventListener('click', () => {
       document.getElementById('celebration-card').classList.remove('show');
     });
-
-    // 圣诞树工具栏
-    document.getElementById('btn-firework').addEventListener('click', () => {
-      this.audio.unlock();
-      this.treeWorld.launchFireworkSalvo(4);
-    });
-    const autoBtn = document.getElementById('btn-autorotate-tree');
-    autoBtn.classList.add('active');
-    autoBtn.addEventListener('click', () => {
-      this.treeWorld.controls.autoRotate = !this.treeWorld.controls.autoRotate;
-      autoBtn.classList.toggle('active', this.treeWorld.controls.autoRotate);
-    });
-    document.getElementById('btn-reset-tree-cam').addEventListener('click', () => this.treeWorld.resetCamera());
 
     // 礼物阵工具栏
     document.getElementById('gap-slider').addEventListener('input', (e) => {
