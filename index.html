@@ -32,7 +32,7 @@ html
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #02050c;
+    background: #000000;
     color: var(--text-main);
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     user-select: none;
@@ -40,25 +40,16 @@ html
     touch-action: none;
   }
 
-  /* 底层深邃液态极光星空背景 */
+  /* 纯黑 OLED 背景 */
   .backdrop {
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background:
-      radial-gradient(ellipse 68% 60% at 22% 52%, rgba(11, 56, 48, 0.45) 0%, transparent 72%),
-      radial-gradient(ellipse 60% 58% at 78% 55%, rgba(28, 22, 68, 0.52) 0%, transparent 72%),
-      radial-gradient(ellipse 90% 45% at 50% 0%, rgba(14, 72, 96, 0.32) 0%, transparent 65%),
-      radial-gradient(circle at 50% 50%, #060d1c 0%, #02040a 100%);
+    background: #000000;
   }
   .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(max(7vw, 7vh));
-    pointer-events: none;
-    opacity: 0.2;
-    animation: orbDrift 18s ease-in-out infinite alternate;
+    display: none;
   }
   .orb-1 { width: 42vw; height: 42vw; background: #10b981; left: -10vw; top: 12vh; }
   .orb-2 { width: 38vw; height: 38vw; background: #6366f1; right: -8vw; bottom: -10vh; animation-delay: -5s; }
@@ -267,12 +258,12 @@ html
   #pane-tree {
     width: var(--split-ratio);
     flex-shrink: 0;
-    background: linear-gradient(180deg, rgba(6, 20, 26, 0.12) 0%, rgba(4, 10, 22, 0.18) 100%);
+    background: transparent;
   }
   #pane-grid {
     flex: 1;
     min-width: 0;
-    background: linear-gradient(180deg, rgba(16, 12, 34, 0.1) 0%, rgba(6, 10, 24, 0.18) 100%);
+    background: transparent;
   }
 
   /* 布局模式 */
@@ -706,7 +697,7 @@ html
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: radial-gradient(circle at 50% 45%, #0a1626 0%, #020409 100%);
+    background: #000000;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -860,7 +851,7 @@ html
     • <b>左侧/上方视口</b>：单指独立旋转 360° 观赏发光粒子圣诞树，双指缩放。<br>
     • <b>右侧/下方视口</b>：独立旋转寻找三连礼物，点选两个相邻礼物交换。<br>
     • <b>中央分隔条</b>：可左右（或上下）拖动自由调节分屏比例。<br>
-    • 每次消除都会向旋转中的圣诞树发射流光彗星并点亮礼物；全部消除或无解时触发盛大烟花庆典！
+    • 每次消除都会向旋转中的圣诞树发射流光彗星并点亮礼物，同时飘出对应数量的许愿弹幕；全部消除或无解时触发盛大烟花庆典！
   </div>
 </div>
 
@@ -965,6 +956,60 @@ const CONFIG = {
     { name: '霜雪六棱', box: 0xeef4fb, ribbon: 0xe11d48, glow: 0xffffff, swatch: 'linear-gradient(135deg,#ffffff,#f43f5e)' }
   ]
 };
+
+// 120 句精选圣诞心愿短句池（洗牌轮播，不重复刷屏）
+const WISH_PHRASES = [
+  '愿今夜星光为你而亮', '愿你岁岁常欢愉', '愿所有美好如期而至', '平安喜乐常伴左右',
+  '愿来年万事皆顺意', '愿所求皆如愿所行化坦途', '圣诞快乐永远被爱包围', '愿冬日暖阳照进你的心房',
+  '愿梦想在雪夜里悄然发芽', '身体健康百病不侵', '愿钱包鼓鼓烦恼清零', '愿你眼里有光心中有爱',
+  '好运连连惊喜不断', '愿热爱永不落幕', '愿每一次努力都有回响', '愿家人平安顺遂常相聚',
+  '愿明天的你比今天更快乐', '愿烦恼随雪花一起融化', '心想事成福气满满', '愿你被世界温柔以待',
+  '愿所有等待都不负期待', '愿星辰大海皆可抵达', '事业高升前程似锦', '愿友情长存温暖彼此',
+  '愿甜蜜与浪漫常在身边', '逢考必过锦鲤附体', '愿夜夜好梦一觉到天亮', '愿生活充满小确幸',
+  '愿勇气带你跨越山海', '笑口常开好运自然来', '愿微风带走所有疲惫', '愿你在人群中熠熠生辉',
+  '财源广进日进斗金', '愿温柔的人总能遇见温柔', '愿每一天都值得期待', '愿遗憾止步于今年冬天',
+  '愿新的一年光芒万丈', '吃嘛嘛香永远不胖', '愿灵感源源不断涌现', '愿平安夜的钟声带来好运',
+  '愿你拥有说走就走的自由', '愿远方的牵挂一切安好', '愿幸福在门铃响起时敲门', '愿热爱的人一直在身旁',
+  '愿四季更迭皆有好风景', '愿你的善良自有锋芒与回报', '愿困难迎刃而解', '愿每个清晨都满怀希望',
+  '愿圣诞老人听到你的心愿', '愿礼物盒里装满惊喜', '愿灯火可亲岁月安然', '愿你永远保持赤子之心',
+  '愿工作轻松薪水翻倍', '愿所有重逢都温暖如初', '愿孤独时总有星光相伴', '愿你活成自己喜欢的模样',
+  '愿每一步都走得坚定从容', '愿甜美梦境今夜成真', '愿烟花为你绽放最美瞬间', '愿春风拂面时一切都好',
+  '愿福泽绵长喜气盈门', '愿心头常驻一方晴朗', '愿所遇皆良人所行皆坦途', '愿你的世界永远开满鲜花',
+  '愿所有苦尽都迎来甘来', '愿遗憾都变成惊喜的铺垫', '愿你的笑容灿烂如暖阳', '愿智慧与幸运常伴左右',
+  '愿心有猛虎亦细嗅蔷薇', '愿雪落无声好运有声', '愿每场热爱都有回甘', '愿时光温柔待你如初',
+  '愿忙碌之余也能仰望星空', '愿健康活力永远在线', '愿所有善意终将回到你身边', '愿平凡日子也闪闪发光',
+  '愿你的故事写满精彩篇章', '愿冬夜温暖炉火长明', '愿心无挂碍自在如风', '愿贵人相助机遇满满',
+  '愿每次转身都遇见幸运', '愿爱与被爱同时发生', '愿快乐像雪花般纷纷扬扬', '愿山高水长终有回响',
+  '愿你拥有治愈自己的超能力', '愿未来明朗万物可爱', '愿此刻的祈愿直达天际', '愿所有美好都恰逢其时',
+  '愿你永远不被焦虑打扰', '愿人间烟火为你而暖', '愿长夜有灯归途有星', '愿梦想与面包兼得',
+  '愿好运像圣诞树一样高高挂起', '愿每一次挥别都通向更好', '愿心里的愿望一颗颗点亮', '愿明年的你站在更高的山巅',
+  '愿所有拼搏都开花结果', '愿你把日子过成诗和远方', '愿清风明月常伴好心情', '愿平安喜乐不止今冬',
+  '愿岁末将至敬颂冬绥', '愿你永怀希望不惧寒冬', '愿好运正快马加鞭赶来', '愿所有的付出都不被辜负',
+  '愿你的每一天都热气腾腾', '愿漫天星尘倾听你的秘密', '愿欢声笑语填满整个冬天', '愿内心丰盈且步履轻盈',
+  '愿旧疾当愈新喜常来', '愿世界对你偏爱多一点', '愿星河滚烫你是人间理想', '愿此去繁花似锦再相逢',
+  '愿每一个小心愿都被珍藏', '愿今夜的风吹来好消息', '愿你永远有重新出发的底气', '愿喜悦如约满溢心间',
+  '愿所见皆风景所闻皆欢笑', '愿新岁序开同赴新程', '愿这一刻的温暖延续一整年', '愿满树繁星照亮你前路'
+];
+
+const WishDeck = (() => {
+  let pool = [];
+  let index = 0;
+  function refill() {
+    pool = WISH_PHRASES.slice();
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    index = 0;
+  }
+  refill();
+  return {
+    next() {
+      if (index >= pool.length) refill();
+      return pool[index++];
+    }
+  };
+})();
 
 // 填充礼物图例弹窗
 const legendList = document.getElementById('legend-list');
@@ -1104,9 +1149,9 @@ const Textures = (() => {
     };
 
     const halo = ctx.createRadialGradient(0, 0, h * 0.2, 0, 0, h * 0.98);
-    halo.addColorStop(0, 'rgba(255,214,120,0.22)');
-    halo.addColorStop(0.55, 'rgba(80,210,190,0.12)');
-    halo.addColorStop(0.84, 'rgba(255,215,120,0.22)');
+    halo.addColorStop(0, 'rgba(255,214,120,0.06)');
+    halo.addColorStop(0.55, 'rgba(80,210,190,0.05)');
+    halo.addColorStop(0.84, 'rgba(255,215,120,0.12)');
     halo.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = halo;
     ctx.fillRect(-h, -h, size, size);
@@ -1466,7 +1511,7 @@ class ChristmasTreeWorld {
     this.controls.enablePan = false;
     this.controls.minDistance = 7.5;
     this.controls.maxDistance = 36;
-    this.controls.maxPolarAngle = Math.PI * 0.56;
+    this.controls.maxPolarAngle = Math.PI * 0.53;
     this.controls.autoRotate = true;
     this.controls.autoRotateSpeed = 0.7;
     this.controls.update();
@@ -1501,21 +1546,21 @@ class ChristmasTreeWorld {
   }
 
   buildLights() {
-    this.scene.add(new THREE.AmbientLight(0xcfe8ff, 0.6));
-    const key = new THREE.DirectionalLight(0xfff1cc, 1.15);
+    this.scene.add(new THREE.AmbientLight(0xcfe8ff, 0.62));
+    const key = new THREE.DirectionalLight(0xfff1cc, 1.0);
     key.position.set(10, 18, 12);
     this.scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0x4ade80, 0.45);
-    rim.position.set(-10, 8, -10);
+    const rim = new THREE.DirectionalLight(0xa7f3d0, 0.72);
+    rim.position.set(-10, 12, -12);
     this.scene.add(rim);
 
     this.treeCoreLight = new THREE.PointLight(0xffcb5b, 2.2, 34);
-    this.treeCoreLight.position.set(0, 6.2, 2.8);
+    this.treeCoreLight.position.set(0, 6.2, 0);
     this.scene.add(this.treeCoreLight);
 
-    this.groundLight = new THREE.PointLight(0xffd07a, 1.6, 18);
-    this.groundLight.position.set(0, 1.6, 0);
+    this.groundLight = new THREE.PointLight(0xffd07a, 0.45, 14);
+    this.groundLight.position.set(0, 2.2, 0);
     this.scene.add(this.groundLight);
 
     this.fwFlashLight = new THREE.PointLight(0xffffff, 0, 50);
@@ -1639,6 +1684,7 @@ class ChristmasTreeWorld {
     });
     const aurora = new THREE.Mesh(auroraGeo, this.auroraMat);
     aurora.position.y = 14.5;
+    aurora.visible = false;
     this.scene.add(aurora);
   }
 
@@ -1652,21 +1698,21 @@ class ChristmasTreeWorld {
       if (y > 0) {
         const x = sp.getX(i), z = sp.getZ(i);
         const r = Math.hypot(x, z);
-        const dome = Math.max(0, 1 - r / 6.0) * 0.45;
-        const ripple = Math.sin(x * 0.9) * Math.cos(z * 0.9) * 0.08;
+        const dome = Math.max(0, 1 - r / 6.0) * 0.16;
+        const ripple = Math.sin(x * 0.9) * Math.cos(z * 0.9) * 0.04;
         sp.setY(i, y + dome + ripple);
       }
     }
     snowGeo.computeVertexNormals();
     const snowMat = new THREE.MeshStandardMaterial({
-      color: 0xd9ecff,
-      roughness: 0.72,
-      metalness: 0.08,
-      emissive: 0x0c2438,
-      emissiveIntensity: 0.42
+      color: 0x6f8fb0,
+      roughness: 0.9,
+      metalness: 0.04,
+      emissive: 0x061424,
+      emissiveIntensity: 0.2
     });
     const snowBase = new THREE.Mesh(snowGeo, snowMat);
-    snowBase.position.y = -0.32;
+    snowBase.position.y = -0.34;
     this.treeRoot.add(snowBase);
 
     // 地面金青发光魔法雪花环
@@ -1675,13 +1721,14 @@ class ChristmasTreeWorld {
       new THREE.MeshBasicMaterial({
         map: Textures.ring,
         transparent: true,
-        opacity: 0.72,
+        opacity: 0.34,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       })
     );
     this.magicRingMesh.rotation.x = -Math.PI / 2;
-    this.magicRingMesh.position.y = 0.04;
+    this.magicRingMesh.position.y = 0.12;
+    this.magicRingMesh.renderOrder = -1;
     this.treeRoot.add(this.magicRingMesh);
 
     // 外圈飘散的冰晶能量环
@@ -1694,11 +1741,11 @@ class ChristmasTreeWorld {
       const a = (i / ringCount) * Math.PI * 2;
       const r = 5.4 + Math.random() * 1.15;
       rp[i * 3] = Math.cos(a) * r;
-      rp[i * 3 + 1] = 0.08 + Math.random() * 0.7;
+      rp[i * 3 + 1] = 0.14 + Math.random() * 0.65;
       rp[i * 3 + 2] = Math.sin(a) * r;
       const col = new THREE.Color().setHSL(0.11 + Math.random() * 0.36, 0.85, 0.72);
       rc[i * 3] = col.r; rc[i * 3 + 1] = col.g; rc[i * 3 + 2] = col.b;
-      rs[i] = 0.22 + Math.random() * 0.34;
+      rs[i] = 0.18 + Math.random() * 0.26;
       rph[i] = Math.random() * Math.PI * 2;
     }
     const rGeo = new THREE.BufferGeometry();
@@ -1706,24 +1753,26 @@ class ChristmasTreeWorld {
     rGeo.setAttribute('aColor', new THREE.BufferAttribute(rc, 3));
     rGeo.setAttribute('aSize', new THREE.BufferAttribute(rs, 1));
     rGeo.setAttribute('aPhase', new THREE.BufferAttribute(rph, 1));
-    this.baseHaloMat = this.makeGlowPointMaterial(1.0);
+    this.baseHaloMat = this.makeGlowPointMaterial(0.45);
     this.baseHaloPts = new THREE.Points(rGeo, this.baseHaloMat);
+    this.baseHaloPts.renderOrder = 1;
     this.treeRoot.add(this.baseHaloPts);
 
     // 底部柔和暖金光晕
     const floorGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(9.6, 9.6),
+      new THREE.PlaneGeometry(7.6, 7.6),
       new THREE.MeshBasicMaterial({
         map: Textures.glow,
         color: 0xffc668,
         transparent: true,
-        opacity: 0.32,
+        opacity: 0.13,
         blending: THREE.AdditiveBlending,
         depthWrite: false
       })
     );
     floorGlow.rotation.x = -Math.PI / 2;
-    floorGlow.position.y = 0.08;
+    floorGlow.position.y = 0.14;
+    floorGlow.renderOrder = -1;
     this.treeRoot.add(floorGlow);
 
     // 深邃温暖树干（隐藏于繁密松枝下）
@@ -1812,6 +1861,7 @@ class ChristmasTreeWorld {
     });
     const innerCone = new THREE.Mesh(new THREE.ConeGeometry(baseR * 0.72, H * 0.86, 32, 1, true), coreMat);
     innerCone.position.y = 1.2 + H * 0.43;
+    innerCone.renderOrder = -2;
     this.treeRoot.add(innerCone);
 
     // 松枝主粒子群
@@ -1879,7 +1929,9 @@ class ChristmasTreeWorld {
 
     this.pineMat = this.makeGlowPointMaterial(1.0);
     this.pineMat.uniforms.uPulseSpeed.value = 1.6;
-    this.treeRoot.add(new THREE.Points(pGeo, this.pineMat));
+    const pinePts = new THREE.Points(pGeo, this.pineMat);
+    pinePts.renderOrder = 1;
+    this.treeRoot.add(pinePts);
 
     // 2,200 颗璀璨彩灯珠
     const bulbCount = 2200;
@@ -1927,7 +1979,9 @@ class ChristmasTreeWorld {
 
     this.bulbMat = this.makeGlowPointMaterial(1.25);
     this.bulbMat.uniforms.uPulseSpeed.value = 3.2;
-    this.treeRoot.add(new THREE.Points(bGeo, this.bulbMat));
+    const bulbPts = new THREE.Points(bGeo, this.bulbMat);
+    bulbPts.renderOrder = 2;
+    this.treeRoot.add(bulbPts);
   }
 
   // 双螺旋流动星尘金色丝带 + 冰银珍珠灯串
@@ -2006,7 +2060,9 @@ class ChristmasTreeWorld {
     this.streamGeo.setAttribute('aPhase', new THREE.BufferAttribute(sph, 1));
     this.streamMat = this.makeGlowPointMaterial(1.4);
     this.streamMat.uniforms.uPulseSpeed.value = 3.8;
-    this.treeRoot.add(new THREE.Points(this.streamGeo, this.streamMat));
+    const streamPts = new THREE.Points(this.streamGeo, this.streamMat);
+    streamPts.renderOrder = 2;
+    this.treeRoot.add(streamPts);
   }
 
   // 初始挂置在松枝上的高反光玻璃装饰球
@@ -2086,6 +2142,7 @@ class ChristmasTreeWorld {
       depthWrite: false
     }));
     this.starFlareSprite.scale.set(5.4, 5.4, 1);
+    this.starFlareSprite.renderOrder = 3;
     this.starGroup.add(this.starFlareSprite);
 
     this.starHaloSprite = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -2097,6 +2154,7 @@ class ChristmasTreeWorld {
       depthWrite: false
     }));
     this.starHaloSprite.scale.set(8.2, 8.2, 1);
+    this.starHaloSprite.renderOrder = 3;
     this.starGroup.add(this.starHaloSprite);
 
     this.treeRoot.add(this.starGroup);
@@ -2138,6 +2196,7 @@ class ChristmasTreeWorld {
       depthWrite: false,
       blending: THREE.AdditiveBlending
     }));
+    this.snowPoints.renderOrder = 2;
     this.scene.add(this.snowPoints);
 
     // 柔和上升暖金散景光斑
@@ -2165,6 +2224,7 @@ class ChristmasTreeWorld {
     this.bokehMat = this.makeGlowPointMaterial(0.45);
     this.bokehMat.uniforms.uPulseSpeed.value = 1.0;
     this.bokehPts = new THREE.Points(bGeo, this.bokehMat);
+    this.bokehPts.renderOrder = 2;
     this.scene.add(this.bokehPts);
   }
 
@@ -3388,6 +3448,7 @@ class CometBridgeFX {
     this.ctx = canvas.getContext('2d');
     this.comets = [];
     this.popups = [];
+    this.danmakus = [];
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this.resize();
   }
@@ -3417,6 +3478,81 @@ class CometBridgeFX {
 
   spawnPopup(x, y, text, color = '#ffe082', scale = 1.0) {
     this.popups.push({ x, y, text, color, scale, life: 1.05, maxLife: 1.05 });
+  }
+
+  spawnDanmaku(text, colorHex, getBounds) {
+    const bounds = getBounds();
+    if (!bounds || bounds.width < 20 || bounds.height < 20) return;
+
+    const ctx = this.ctx;
+    const compact = bounds.width < 420;
+    const fontSize = compact ? 12 : 14;
+    const font = `600 ${fontSize}px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif`;
+    ctx.save();
+    ctx.font = font;
+    const fullText = `✦ ${text}`;
+    const textW = ctx.measureText(fullText).width;
+    ctx.restore();
+
+    const padX = compact ? 10 : 13;
+    const height = compact ? 26 : 30;
+    const width = textW + padX * 2;
+    const laneH = height + 8;
+
+    const topSafe = bounds.top + 60;
+    const bottomSafe = bounds.top + bounds.height - 70;
+    const usableH = Math.max(laneH * 2, bottomSafe - topSafe);
+    const laneCount = Math.max(2, Math.floor(usableH / laneH));
+
+    // 选择当前最不拥挤的弹幕轨道，避免多条同时许愿重叠
+    let bestLane = 0;
+    let bestRightEdge = Infinity;
+    const candidates = [];
+    for (let lane = 0; lane < laneCount; lane++) {
+      let maxRight = -Infinity;
+      for (let i = 0; i < this.danmakus.length; i++) {
+        const d = this.danmakus[i];
+        if (d.lane === lane) {
+          maxRight = Math.max(maxRight, d.x + d.width);
+        }
+      }
+      if (maxRight < bestRightEdge - 12) {
+        bestRightEdge = maxRight;
+        candidates.length = 0;
+        candidates.push(lane);
+      } else if (Math.abs(maxRight - bestRightEdge) <= 12) {
+        candidates.push(lane);
+      }
+    }
+    bestLane = candidates[Math.floor(Math.random() * candidates.length)];
+
+    const baseX = bounds.left + bounds.width + 10;
+    const startX = bestRightEdge > bounds.left + bounds.width - 14
+      ? Math.max(baseX, bestRightEdge + 18)
+      : baseX;
+
+    const y = topSafe + bestLane * laneH + (Math.random() * 4 - 2);
+    const speed = Math.max(88, Math.min(175, bounds.width * 0.25)) + Math.random() * 24;
+    const color = '#' + new THREE.Color(colorHex).getHexString();
+
+    this.danmakus.push({
+      text: fullText,
+      color,
+      font,
+      fontSize,
+      width,
+      height,
+      padX,
+      lane: bestLane,
+      x: startX,
+      y,
+      speed,
+      getBounds
+    });
+  }
+
+  clearDanmakus() {
+    this.danmakus.length = 0;
   }
 
   update(dt) {
@@ -3499,6 +3635,57 @@ class CometBridgeFX {
       ctx.restore();
       if (pop.life <= 0) this.popups.splice(i, 1);
     }
+
+    // 许愿弹幕横向飘过
+    for (let i = this.danmakus.length - 1; i >= 0; i--) {
+      const d = this.danmakus[i];
+      d.x -= d.speed * dt;
+      const b = d.getBounds();
+      if (!b || b.width < 10 || d.x + d.width < b.left - 24) {
+        this.danmakus.splice(i, 1);
+        continue;
+      }
+
+      // 靠近左右视口边缘时柔和淡入淡出
+      const fadeZone = Math.min(64, b.width * 0.18);
+      const enterDist = (b.left + b.width) - d.x;
+      const exitDist = (d.x + d.width) - b.left;
+      const alpha = Math.max(0, Math.min(1, enterDist / fadeZone, exitDist / fadeZone));
+      if (alpha <= 0.01) continue;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(b.left, b.top, b.width, b.height);
+      ctx.clip();
+
+      ctx.globalAlpha = alpha * 0.94;
+      const r = d.height / 2;
+      const x0 = d.x, y0 = d.y, w = d.width, h = d.height;
+      ctx.beginPath();
+      ctx.moveTo(x0 + r, y0);
+      ctx.arcTo(x0 + w, y0, x0 + w, y0 + h, r);
+      ctx.arcTo(x0 + w, y0 + h, x0, y0 + h, r);
+      ctx.arcTo(x0, y0 + h, x0, y0, r);
+      ctx.arcTo(x0, y0, x0 + w, y0, r);
+      ctx.closePath();
+
+      ctx.fillStyle = 'rgba(8, 14, 28, 0.62)';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = d.color;
+      ctx.globalAlpha = alpha * 0.68;
+      ctx.stroke();
+
+      ctx.globalAlpha = alpha;
+      ctx.font = d.font;
+      ctx.textBaseline = 'middle';
+      ctx.textAlign = 'left';
+      ctx.shadowColor = d.color;
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = '#fff8e7';
+      ctx.fillText(d.text, x0 + d.padX, y0 + h / 2 + 0.5);
+      ctx.restore();
+    }
   }
 }
 
@@ -3527,6 +3714,7 @@ class DualViewportApp {
     });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(window.innerWidth, window.innerHeight, false);
+    this.renderer.setClearColor(0x000000, 1);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.08;
     this.renderer.autoClear = false;
@@ -3585,15 +3773,17 @@ class DualViewportApp {
         : { x: window.innerWidth * 0.75, y: window.innerHeight * 0.5 };
 
       setTimeout(() => {
+        const colorHex = CONFIG.themes[info.type].glow;
         if (this.layoutMode === 'split' && treeRect.width > 10 && gridRect.width > 10) {
           this.bridge.spawnComet(
             startPt,
             () => this.treeWorld.getSlotScreenPos(slot.pos, this.paneTree.getBoundingClientRect()),
-            CONFIG.themes[info.type].glow,
+            colorHex,
             () => {
               this.treeWorld.receiveGift(info.type, slot, this.gridWorld.totalInitial);
               this.treeGifts++;
               this.updateTreeHud();
+              this.emitWishDanmaku(colorHex);
             }
           );
         } else {
@@ -3601,8 +3791,23 @@ class DualViewportApp {
           this.treeWorld.receiveGift(info.type, slot, this.gridWorld.totalInitial);
           this.treeGifts++;
           this.updateTreeHud();
+          setTimeout(() => this.emitWishDanmaku(colorHex), i * 160);
         }
       }, i * 55);
+    });
+  }
+
+  emitWishDanmaku(colorHex) {
+    const wish = WishDeck.next();
+    this.bridge.spawnDanmaku(wish, colorHex, () => {
+      const treeRect = this.paneTree.getBoundingClientRect();
+      if (treeRect.width > 20 && treeRect.height > 20) return treeRect;
+      return {
+        left: 0,
+        top: 64,
+        width: window.innerWidth,
+        height: Math.max(220, window.innerHeight * 0.45)
+      };
     });
   }
 
@@ -3652,6 +3857,7 @@ class DualViewportApp {
     document.getElementById('celebration-card').classList.remove('show');
     document.getElementById('size-chips').classList.remove('locked');
     this.treeGifts = 0;
+    this.bridge.clearDanmakus();
     this.treeWorld.reset();
     this.gridWorld.initBoard();
     this.updateTreeHud();
